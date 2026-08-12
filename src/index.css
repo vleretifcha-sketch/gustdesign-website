@@ -1,0 +1,60 @@
+@import url("https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&display=swap");
+
+:root {
+  --bg: #e6e6e6;
+  --bg-card: #f0f0f0;
+  --ink: #000000;
+  --muted: #717171;
+  --orange: #ff3700;
+  --dark: #353535;
+  --black: #090909;
+  --white: #fafafa;
+  --border: #cfcfcf;
+  --font: "Satoshi", system-ui, sans-serif;
+  --font-label: "Caveat", cursive;
+  --max: 1728px;
+  --content: 783px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+#root {
+  min-height: 100vh;
+}
