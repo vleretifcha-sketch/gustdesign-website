@@ -1,5 +1,5 @@
 export const figma = {
-  avatars: ["/figma/coach-1.png", "/figma/coach-2.png"],
+  avatars: ["/figma/coach-1.png", "/figma/coach-2.png", "/figma/coach-3.png"],
   collage: "/figma/collage.png",
   star: "/figma/star-north.svg",
   starWhite: "/figma/star-white.svg",

@@ -22,26 +22,8 @@ import "./App.css"
 
 const PRICE_EUR = { old: 1800, now: 1450 }
 const AUD_FALLBACK = 1.64
-const CURRENCY_KEY = "gust-currency"
 
 type Currency = "EUR" | "AUD"
-
-function detectCurrency(): Currency {
-  try {
-    const saved = localStorage.getItem(CURRENCY_KEY)
-    if (saved === "EUR" || saved === "AUD") return saved
-  } catch {
-    /* ignore */
-  }
-  try {
-    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone
-    const locale = navigator.language.toLowerCase()
-    if (tz.startsWith("Australia/") || locale.includes("-au")) return "AUD"
-  } catch {
-    /* ignore */
-  }
-  return "EUR"
-}
 
 function formatPrice(amount: number, currency: Currency) {
   const formatted = new Intl.NumberFormat("fr-FR", {
@@ -50,10 +32,7 @@ function formatPrice(amount: number, currency: Currency) {
   return currency === "AUD" ? `${formatted} $AU` : `${formatted} €`
 }
 
-function useCurrency() {
-  const [currency, setCurrencyState] = useState<Currency>(() =>
-    typeof window === "undefined" ? "EUR" : detectCurrency(),
-  )
+function useAudRate() {
   const [audRate, setAudRate] = useState(AUD_FALLBACK)
 
   useEffect(() => {
@@ -70,16 +49,7 @@ function useCurrency() {
     }
   }, [])
 
-  const setCurrency = (next: Currency) => {
-    setCurrencyState(next)
-    try {
-      localStorage.setItem(CURRENCY_KEY, next)
-    } catch {
-      /* ignore */
-    }
-  }
-
-  return { currency, setCurrency, audRate }
+  return audRate
 }
 
 function LangSwitch() {
@@ -122,9 +92,6 @@ function Header() {
         </nav>
         <div className="header-actions">
           <LangSwitch />
-          <Link className="btn-contact" to="/#contact">
-            {t.contact}
-          </Link>
         </div>
       </div>
     </header>
@@ -462,8 +429,9 @@ function Results() {
 }
 
 function Pricing() {
-  const { t } = useLang()
-  const { currency, setCurrency, audRate } = useCurrency()
+  const { t, lang, setLang } = useLang()
+  const audRate = useAudRate()
+  const currency: Currency = lang === "en" ? "AUD" : "EUR"
 
   const oldPrice =
     currency === "AUD" ? Math.round(PRICE_EUR.old * audRate) : PRICE_EUR.old
@@ -485,7 +453,8 @@ function Pricing() {
       </FadeUp>
 
       <FadeUp delay={0.12} y={36} duration={0.8} contents>
-        <div className="pricing-card">
+        <div className="pricing-offer">
+          <div className="pricing-card">
           <div className="pricing-left">
             <div className="pricing-icon">
               <img src={figma.starWhite} alt="" width={20} height={20} />
@@ -512,7 +481,7 @@ function Pricing() {
                 <button
                   type="button"
                   className={currency === "EUR" ? "is-active" : undefined}
-                  onClick={() => setCurrency("EUR")}
+                  onClick={() => setLang("fr")}
                 >
                   EUR
                 </button>
@@ -520,7 +489,7 @@ function Pricing() {
                 <button
                   type="button"
                   className={currency === "AUD" ? "is-active" : undefined}
-                  onClick={() => setCurrency("AUD")}
+                  onClick={() => setLang("en")}
                 >
                   AUD
                 </button>
@@ -541,11 +510,13 @@ function Pricing() {
                 </li>
               ))}
             </ul>
-            <a className="btn-start pricing-cta" href="#contact">
+            <a className="btn-start pricing-cta" href={t.bookUrl} target="_blank" rel="noopener noreferrer">
               {t.pricingCta}
               <img src={figma.arrow} alt="" width={24} height={24} />
             </a>
           </div>
+        </div>
+          <p className="pricing-footnote">{t.pricingPaymentNote}</p>
         </div>
       </FadeUp>
     </section>
@@ -774,7 +745,9 @@ function StickyCta() {
           </div>
           <a
             className="btn-start sticky-cta-btn"
-            href="/#pricing"
+            href={t.bookUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             tabIndex={visible ? undefined : -1}
           >
             {t.pricingCta}

@@ -41,8 +41,10 @@ export type Dict = {
   pricingDeliveryValue: string
   pricingTag: string
   pricingPayment: string
+  pricingPaymentNote: string
   pricingFeatures: string[]
   pricingCta: string
+  bookUrl: string
   currencyAria: string
   currencyNote: string
   faqLabel: string
@@ -127,12 +129,12 @@ export const translations: Record<Lang, Dict> = {
       {
         n: "02",
         title: "Développement inclus, livré en ligne.",
-        body: "Pas de fichier Figma à transmettre à un développeur — tu reçois une page fonctionnelle, prête à recevoir du trafic dès la livraison.",
+        body: "Pas de fichier Figma à transmettre à un développeur. Tu reçois une page fonctionnelle, prête à recevoir du trafic dès la livraison.",
       },
       {
         n: "03",
         title: "Une seule page, un seul objectif.",
-        body: "Pas de menu qui disperse, pas de liens vers cinq autres endroits. Un visiteur, une action possible — celle qui te fait avancer.",
+        body: "Pas de menu qui disperse, pas de liens vers cinq autres endroits. Un visiteur, une action possible : celle qui te fait avancer.",
       },
     ],
     resultsLabel: "[ Résultats ]",
@@ -146,18 +148,21 @@ export const translations: Record<Lang, Dict> = {
     pricingTitle2Accent: "plus.",
     pricingPlan: "Offre rentrée",
     pricingDesc:
-      "Livraison avant le 31 août. Une fois les 5 places prises, la prochaine ouverture sera après la rentrée — au tarif normal.",
+      "Livraison avant le 31 août. Une fois les 5 places prises, la prochaine ouverture sera après la rentrée, au tarif normal.",
     pricingDeliveryLabel: "Délai de livraison",
     pricingDeliveryValue: "Avant le 31 août",
     pricingTag: "Tarif de lancement rentrée",
-    pricingPayment: "En une fois ou en deux fois (début et livraison)",
+    pricingPayment: "Paiement en x1 ou x2*",
+    pricingPaymentNote:
+      "*Paiement en deux fois : 50% d’acompte au début de la mission, 50% à la livraison.",
     pricingFeatures: [
       "Design + développement inclus",
       "Page livrée en ligne, prête au trafic",
       "Réponse sous 24h après ta réservation",
-      "5 places seulement — tarif rentrée",
+      "5 places seulement, tarif rentrée",
     ],
     pricingCta: "Réserver ma place",
+    bookUrl: "https://uzqilyf0wxq.typeform.com/to/xHir6Rx1",
     currencyAria: "Choisir la devise",
     currencyNote: "Montant indicatif. Le tarif facturé est en euros.",
     faqLabel: "[ FAQ ]",
@@ -191,7 +196,7 @@ export const translations: Record<Lang, Dict> = {
     ],
     aboutTitle: "Le fondateur",
     aboutBio:
-      "Valentin conçoit des pages qui convertissent — pas des maquettes à faire coder. Après des années à designer pour de grandes marques comme Brittany Ferries, SNCF et WeKonnect, il a fondé Gust. pour offrir ce même niveau d'exigence aux fondateurs sans budget corporate — coachs, consultants, métiers de service. Design + développement, en ligne, en 7 jours.",
+      "Valentin conçoit des pages qui convertissent, pas des maquettes à faire coder. Après des années à designer pour de grandes marques comme Brittany Ferries, SNCF et WeKonnect, il a fondé Gust. pour offrir ce même niveau d'exigence aux fondateurs sans budget corporate : coachs, consultants, métiers de service. Design + développement, en ligne, en 7 jours.",
     aboutExperience: [
       { title: "Fondateur de Gust.", period: "2024–Now" },
       { title: "Design System Manager, Brittany Ferries", period: "2023–2024" },
@@ -281,15 +286,15 @@ export const translations: Record<Lang, Dict> = {
     problemCards: [
       {
         title: "Same tool, same result.",
-        body: "Your site loads fast and looks clean. The issue: your competitor used the same template and default patterns. Side by side, you're invisible — nothing says why they should pick you.",
+        body: "Your site loads fast and looks clean. The issue: your competitor used the same template and default patterns. Side by side, you're invisible. Nothing says why they should pick you.",
       },
       {
         title: "Traffic, but no conversion.",
-        body: "You pay to bring visitors — ads, SEO, social. They arrive, look around… and leave. \"Working\" gets someone to the bottom of the page. \"Converting\" gets them to act before they close the tab.",
+        body: "You pay to bring visitors: ads, SEO, social. They arrive, look around… and leave. \"Working\" gets someone to the bottom of the page. \"Converting\" gets them to act before they close the tab.",
       },
       {
         title: "Lost visitors, lost revenue.",
-        body: "It's not an invisible leak. It's the budget you already spent to get them there — lost at the very last step, the one that matters most.",
+        body: "It's not an invisible leak. It's the budget you already spent to get them there, lost at the very last step, the one that matters most.",
       },
     ],
     conceptLabel: "[ Concept ]",
@@ -305,12 +310,12 @@ export const translations: Record<Lang, Dict> = {
       {
         n: "02",
         title: "Development included, live on delivery.",
-        body: "No Figma file to hand off to a developer — you get a working page, ready for traffic the day it's delivered.",
+        body: "No Figma file to hand off to a developer. You get a working page, ready for traffic the day it's delivered.",
       },
       {
         n: "03",
         title: "One page, one goal.",
-        body: "No menu that scatters attention, no links to five other places. One visitor, one possible action — the one that moves you forward.",
+        body: "No menu that scatters attention, no links to five other places. One visitor, one possible action: the one that moves you forward.",
       },
     ],
     resultsLabel: "[ Results ]",
@@ -328,14 +333,17 @@ export const translations: Record<Lang, Dict> = {
     pricingDeliveryLabel: "Delivery Time",
     pricingDeliveryValue: "Before August 31",
     pricingTag: "Launch rate",
-    pricingPayment: "Pay once, or in two installments (start and delivery)",
+    pricingPayment: "Payment in x1 or x2*",
+    pricingPaymentNote:
+      "*Two installments: 50% deposit at the start of the project, 50% on delivery.",
     pricingFeatures: [
       "Design + development included",
       "Page delivered live, traffic-ready",
       "Reply within 24h after booking",
-      "5 spots only — launch rate",
+      "5 spots only, launch rate",
     ],
     pricingCta: "Book my spot",
+    bookUrl: "https://uzqilyf0wxq.typeform.com/to/fhC59IgG",
     currencyAria: "Choose currency",
     currencyNote: "Indicative amount. The billed rate is in euros.",
     faqLabel: "[ FAQ ]",
@@ -360,16 +368,16 @@ export const translations: Record<Lang, Dict> = {
       },
       {
         q: "What if I need changes after delivery?",
-        a: "One round of revisions is included to refine. Beyond that, we decide together what still helps conversion — without diluting the goal.",
+        a: "One round of revisions is included to refine. Beyond that, we decide together what still helps conversion, without diluting the goal.",
       },
       {
         q: "What's included in the €1450 rate?",
-        a: "Custom design, development, go-live, and a structure built to convert. No surprises — it's the full Landing Page Offer package.",
+        a: "Custom design, development, go-live, and a structure built to convert. No surprises: it's the full Landing Page Offer package.",
       },
     ],
     aboutTitle: "The Founder",
     aboutBio:
-      "Valentin designs pages that convert — not mockups waiting to be coded. After years designing for major brands like Brittany Ferries, SNCF and WeKonnect, he founded Gust. to bring that same level of craft to founders who don't have a corporate budget — coaches, consultants, service-based businesses. Design + development, shipped live, in 7 days.",
+      "Valentin designs pages that convert, not mockups waiting to be coded. After years designing for major brands like Brittany Ferries, SNCF and WeKonnect, he founded Gust. to bring that same level of craft to founders who don't have a corporate budget: coaches, consultants, service-based businesses. Design + development, shipped live, in 7 days.",
     aboutExperience: [
       { title: "Founder at Gust.", period: "2024–Now" },
       { title: "Design System Manager, Brittany Ferries", period: "2023–2024" },
