@@ -530,6 +530,7 @@ function Pricing() {
               {t.pricingTag}
               {currency === "AUD" ? ` · ${t.currencyNote}` : ""}
             </p>
+            <p className="pricing-payment">{t.pricingPayment}</p>
             <ul className="pricing-features">
               {t.pricingFeatures.map((item) => (
                 <li key={item}>

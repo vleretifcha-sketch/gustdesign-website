@@ -40,6 +40,7 @@ export type Dict = {
   pricingDeliveryLabel: string
   pricingDeliveryValue: string
   pricingTag: string
+  pricingPayment: string
   pricingFeatures: string[]
   pricingCta: string
   currencyAria: string
@@ -149,6 +150,7 @@ export const translations: Record<Lang, Dict> = {
     pricingDeliveryLabel: "Délai de livraison",
     pricingDeliveryValue: "Avant le 31 août",
     pricingTag: "Tarif de lancement rentrée",
+    pricingPayment: "En une fois ou en deux fois (début et livraison)",
     pricingFeatures: [
       "Design + développement inclus",
       "Page livrée en ligne, prête au trafic",
@@ -167,8 +169,8 @@ export const translations: Record<Lang, Dict> = {
         a: "Tu reçois une page complète : design + développement, hébergée et prête à recevoir du trafic. Pas un fichier Figma à faire coder ensuite.",
       },
       {
-        q: "Pourquoi seulement 5 places ?",
-        a: "Chaque projet est mené de bout en bout avec le même niveau d'attention. Limiter les places garantit la qualité et le délai avant le 31 août.",
+        q: "Comment se passe le paiement ?",
+        a: "Deux options : paiement intégral à la réservation, ou 50 % au démarrage du projet et 50 % à la livraison. On valide la modalité ensemble au moment de la réservation.",
       },
       {
         q: "Que se passe-t-il après ma réservation ?",
@@ -221,6 +223,7 @@ export const translations: Record<Lang, Dict> = {
         body: [
           "L’offre « rentrée » comprend le design et le développement d’une landing page, livrée en ligne, au tarif de 1 450 € TTC (tarif de lancement, au lieu de 1 800 €).",
           "5 places seulement. La livraison est prévue avant le 31 août. Une fois les 5 places prises, la prochaine ouverture se fera au tarif normal.",
+          "Modalités de paiement : paiement intégral à la réservation, ou 50 % au démarrage du projet et 50 % à la livraison. La modalité choisie est confirmée au moment de la réservation.",
           "La réservation vaut commande. Un retour est envoyé sous 24h pour cadrer l’objectif, les contenus et le planning.",
           "Une passe de retours est incluse après livraison. Au-delà, tout complément fait l’objet d’un devis. L’annulation après démarrage de la production n’ouvre pas droit à remboursement des heures déjà engagées.",
           "Le client garantit détenir les droits sur les textes, visuels et marques fournis. Gust. conserve le droit de citer le projet au portfolio, sauf accord contraire écrit.",
@@ -325,6 +328,7 @@ export const translations: Record<Lang, Dict> = {
     pricingDeliveryLabel: "Delivery Time",
     pricingDeliveryValue: "Before August 31",
     pricingTag: "Launch rate",
+    pricingPayment: "Pay once, or in two installments (start and delivery)",
     pricingFeatures: [
       "Design + development included",
       "Page delivered live, traffic-ready",
@@ -343,8 +347,8 @@ export const translations: Record<Lang, Dict> = {
         a: "You get a complete page: design + development, hosted and ready for traffic. Not a Figma file left for someone else to code.",
       },
       {
-        q: "Why only 5 spots?",
-        a: "Every project is handled end-to-end with the same level of care. Limiting spots protects quality and the delivery deadline before August 31.",
+        q: "How does payment work?",
+        a: "Two options: pay in full when you book, or 50% at project start and 50% on delivery. We confirm the option together at booking.",
       },
       {
         q: "What happens after I book?",
@@ -397,6 +401,7 @@ export const translations: Record<Lang, Dict> = {
         body: [
           "The Landing Page Offer includes design and development of one landing page, delivered live, for €1,450 (launch rate, instead of €1,800).",
           "5 spots only. Delivery is planned before August 31. Once the 5 spots are taken, the next opening will be at the regular rate.",
+          "Payment options: pay in full at booking, or 50% at project start and 50% on delivery. The chosen option is confirmed at booking.",
           "Booking constitutes an order. A reply is sent within 24 hours to align on the goal, content, and timeline.",
           "One round of revisions is included after delivery. Anything beyond that is quoted separately. Cancellation after production has started does not refund work already done.",
           "The client warrants they own the rights to any copy, visuals, and trademarks they provide. Gust. may mention the project in its portfolio unless otherwise agreed in writing.",
