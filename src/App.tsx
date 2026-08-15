@@ -175,26 +175,18 @@ function Portfolio() {
     <section className="portfolio" aria-label={t.portfolioAria}>
       <FadeUp delay={0.05} y={40} duration={0.85} contents>
         <div className="portfolio-frame">
-          {collageCards.map((card, i) => (
-            <div
-              className="portfolio-card"
-              key={`${card.src}-${i}`}
-              style={{
-                left: `${card.left}%`,
-                top: `${card.top}%`,
-                zIndex: card.z,
-              }}
-            >
-              <div className="portfolio-card-inner">
+          <div className="portfolio-grid">
+            {collageCards.map((src, i) => (
+              <article className="portfolio-card" key={`${src}-${i}`}>
                 <img
-                  src={figma.works[card.src]}
+                  src={figma.works[src]}
                   alt=""
                   width={571}
                   height={352}
                 />
-              </div>
-            </div>
-          ))}
+              </article>
+            ))}
+          </div>
         </div>
       </FadeUp>
     </section>
@@ -365,18 +357,19 @@ function Stars() {
 }
 
 function ProofCard({ proof }: { proof: Proof }) {
+  const { lang } = useLang()
   const dark = proof.tone === "dark"
   return (
     <article className={`proof-card${dark ? " proof-card-dark" : ""}`}>
       <Stars />
-      <p className="proof-quote">“{proof.quote}”</p>
+      <p className="proof-quote">“{proof.quote[lang]}”</p>
       <div className="proof-author">
         <span className="proof-avatar" aria-hidden>
           {proof.initial ?? proof.name.charAt(0)}
         </span>
         <div>
           <strong>{proof.name}</strong>
-          <span>{proof.role}</span>
+          <span>{proof.role[lang]}</span>
         </div>
       </div>
     </article>
